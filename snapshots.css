@@ -1,0 +1,128 @@
+/* Snapshots — field-archive identity. Serif display + mono ledger details,
+   framed satellite map, film-strip treatment for scans. */
+
+.snap-hero { padding: 64px 0 4px; }
+.archive-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--faint); margin: 0 0 10px;
+}
+.snap-hero h1 {
+  font-family: "Fraunces", Georgia, serif; font-weight: 650;
+  font-size: clamp(44px, 8vw, 72px); letter-spacing: -0.01em;
+}
+.snap-hero h1 em { font-style: italic; font-weight: 500; }
+.snap-hero p { color: var(--sub); font-size: 17px; margin: 10px 0 24px; }
+#snapCount {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px; color: var(--faint);
+}
+
+/* Framed print: satellite map in an ink matte. */
+.mapcard {
+  margin-top: 8px; background: #141412;
+  border-radius: 20px; padding: 12px;
+}
+#snapMap { height: 420px; border-radius: 10px; z-index: 1; background: #141412; }
+.maphint { color: var(--faint); font-size: 13.5px; margin: 10px 2px 0; }
+#view-places .strip { margin: 14px 0 72px; }
+section .strip { margin: 14px 0 8px; }
+.strip__thumb {
+  flex: none; width: 120px; height: 120px; padding: 0; border: 0; cursor: pointer;
+  border-radius: 10px; overflow: hidden; background: #e8e8ed;
+  scroll-snap-align: start;
+}
+.strip__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pop { text-align: left; }
+.pop__img { width: 100%; max-width: 220px; display: block; border-radius: 8px; cursor: zoom-in; }
+.pop__cap { font-weight: 600; margin: 6px 0 0; font-size: 14px; }
+.pop__meta { color: #666; font-size: 12.5px; margin: 2px 0 0; }
+.leaflet-popup-content { margin: 12px 14px; }
+.leaflet-container { font-family: inherit; }
+
+/* Ledger chips: mono, uppercase, ink when active. */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 26px 0 6px; }
+.chips--places { margin-top: 10px; }
+.chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+  background: transparent; color: var(--sub); cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px;
+}
+.chip.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* Library grid — uniform prints with caption veil on hover. */
+.lib {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 6px; margin: 18px 0 72px;
+}
+.cell {
+  position: relative; aspect-ratio: 1; padding: 0; border: 0; cursor: zoom-in;
+  border-radius: 10px; overflow: hidden; background: #e8e8ed; display: block; width: 100%;
+  content-visibility: auto; contain-intrinsic-size: auto 200px;
+}
+.cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cell__veil {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 22px 10px 8px; text-align: left;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px; line-height: 1.4; color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  opacity: 0;
+}
+.cell:hover .cell__veil, .cell:focus-visible .cell__veil { opacity: 1; }
+/* Film scans: sprocket-hole rails top and bottom. */
+.cell--film::before, .cell--film::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 12px; z-index: 1;
+  background-color: rgba(10, 10, 10, 0.88);
+  background-image: radial-gradient(circle at 8px 6px, #e8e8ed 2.6px, transparent 3.2px);
+  background-size: 18px 12px; background-repeat: repeat-x;
+}
+.cell--film::before { top: 0; }
+.cell--film::after { bottom: 0; }
+.lib__empty { color: var(--faint); padding: 40px 0 80px; }
+#libMore { height: 1px; }
+
+/* Full-screen viewer */
+.viewer--photo { background: #000; }
+.pview__top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px; color: #f5f5f7;
+}
+.pview__top p { margin: 0; font-size: 14px; color: #a1a1a6; }
+.pview__top button, .pview__arrow {
+  font: inherit; cursor: pointer; color: #f5f5f7;
+  background: rgba(255, 255, 255, 0.14); border: 0; border-radius: 999px;
+}
+.pview__top button { font-size: 14px; padding: 8px 18px; }
+.pview__arrow {
+  position: fixed; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 44px; height: 44px; font-size: 24px; line-height: 1;
+}
+.pview__arrow--prev { left: 14px; }
+.pview__arrow--next { right: 14px; }
+.pview__stage {
+  flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+  padding: 0 70px 8px;
+}
+.pview__stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.pview__cap { text-align: center; padding: 6px 20px 22px; color: #f5f5f7; }
+.pview__cap p { margin: 0; }
+#viewerCaption { font-family: "Fraunces", Georgia, serif; font-size: 19px; }
+#viewerMeta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px; letter-spacing: 0.08em; color: #a1a1a6; margin-top: 4px;
+}
+
+@media (max-width: 720px) {
+  .snap-hero { padding-top: 48px; }
+  .lib { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 4px; }
+  #snapMap { height: 320px; }
+  .mapcard { padding: 8px; border-radius: 14px; }
+  .pview__stage { padding: 0 8px 8px; }
+  .pview__arrow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cell__veil { transition: none; }
+}

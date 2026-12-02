@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add photos — Snapshots manager</title>
+<meta name="description" content="Private helper page: add iPhone and film photos to Snapshots, place pins, export the data file. Runs entirely in your browser.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .mgr { display: grid; grid-template-columns: minmax(320px, 5fr) minmax(320px, 6fr); gap: 28px; align-items: start; padding: 32px 0 80px; }
+  .mgr h1 { font-size: clamp(30px, 5vw, 44px); }
+  .mgr__sub { color: var(--sub); max-width: 60ch; }
+  .mapbox { position: sticky; top: 76px; }
+  #mgrMap { height: 480px; border-radius: var(--radius); border: 1px solid var(--line); z-index: 1; background: var(--tint); }
+  .maphint { color: var(--faint); font-size: 13px; margin: 8px 2px 0; }
+  .picking #mgrMap { cursor: crosshair; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; background: #fff; }
+  .card.is-selected { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+  .card__top { display: grid; grid-template-columns: 96px 1fr; gap: 14px; }
+  .card__top img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; background: var(--tint); display: block; }
+  .card__name { font-weight: 600; font-size: 14px; word-break: break-all; margin: 0 0 2px; }
+  .card__tag { font-family: var(--mono); font-size: 11px; color: var(--faint); letter-spacing: 0.06em; margin: 0 0 8px; }
+  .field { margin: 10px 0; }
+  .field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--sub); margin-bottom: 4px; }
+  .field input, .field select {
+    font: inherit; font-size: 14px; width: 100%;
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff;
+  }
+  .field--row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btnrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .btn--small { font-size: 13px; padding: 7px 16px; }
+  .btn--danger { background: transparent; color: #c00000; border: 1px solid #e5b3b3; }
+  .btn--danger:hover { background: rgba(200, 0, 0, 0.06); }
+  .btn--pick { background: #1d1d1f; }
+  .btn--pick:hover { background: #000; }
+  .btn--pick.is-on { background: var(--blue); }
+  .existing { margin-top: 26px; }
+  .existing summary { cursor: pointer; font-weight: 700; font-size: 17px; font-family: var(--serif); }
+  .existrow { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  .existrow img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; background: var(--tint); }
+  .existrow p { margin: 0; font-size: 13px; }
+  .existrow .meta { color: var(--faint); font-size: 12px; font-family: var(--mono); }
+  .exportbar { position: sticky; bottom: 0; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding: 12px 0; margin-top: 20px; }
+  .exportbar .wrap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .checklist { font-size: 13px; color: var(--sub); }
+  .warn { background: #fff8e6; border: 1px solid #e8d48b; border-radius: 10px; padding: 10px 14px; font-size: 13.5px; margin: 14px 0; }
+  pre.out { white-space: pre-wrap; word-break: break-word; background: #1d1d1f; color: #f5f5f7; border-radius: 10px; padding: 14px; font-size: 12px; max-height: 220px; overflow: auto; }
+  @media (max-width: 860px) { .mgr { grid-template-columns: 1fr; } .mapbox { position: static; } #mgrMap { height: 320px; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__mark" href="index.html" aria-label="Back to portfolio">NR</a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="snapshots.html">← Snapshots</a>
+    </nav>
+    <a class="nav__cta" href="snapshots.html">Done</a>
+  </div>
+</header>
+
+<main class="wrap mgr">
+  <div class="mapbox">
+    <h1>Add photos.</h1>
+    <p class="mgr__sub">Pick photos from your computer. iPhone GPS and dates are read automatically; film scans get placed by clicking the map. Nothing leaves your browser.</p>
+    <div id="offlineWarn" class="warn" hidden>Map library couldn't load (offline?). You can still type latitude/longitude by hand.</div>
+    <div id="mgrMap"></div>
+    <p class="maphint" id="mapHint">Select a photo, then click the map to move its pin.</p>
+    <div class="card">
+      <div class="field">
+        <label for="filePick">1 · Choose photos (JPG/PNG — convert HEIC first in Preview: File → Export as JPEG)</label>
+        <input type="file" id="filePick" accept="image/jpeg,image/png,image/webp" multiple>
+      </div>
+    </div>
+    <div class="card">
+      <p style="margin:0 0 8px"><strong>3 · Export</strong></p>
+      <div class="btnrow">
+        <button class="btn btn--small" id="dlBtn">Download snapshots-data.js</button>
+        <button class="btn btn--ghost btn--small" id="copyBtn">Copy new entries</button>
+      </div>
+      <p class="checklist" id="moveList">No new photos yet.</p>
+    </div>
+    <pre class="out" id="outPreview" hidden></pre>
+  </div>
+
+  <div>
+    <div id="newList"></div>
+    <details class="existing" id="existWrap">
+      <summary>Existing photos (<span id="existCount"></span>) — edit pins</summary>
+      <div class="field"><label for="existSearch">Search</label><input type="search" id="existSearch" placeholder="Zion, Disneyland, BMW…"></div>
+      <div id="existList"></div>
+    </details>
+  </div>
+</main>
+
+<datalist id="locHints"></datalist>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.umd.min.js"></script>
+<script src="snapshots-data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- State: existing entries + newly added files ---------- */
+  var state = (window.SNAPSHOTS || []).filter(function (it) {
+    return String(it.type || "photo").toLowerCase() !== "video";
+  }).map(function (it) {
+    var t = String(it.type || "photo").toLowerCase();
+    return { type: t === "film" ? "film" : "photo", src: it.src,
+      caption: it.caption || "", date: it.date || "", loc: it.loc || "",
+      lat: it.lat, lng: it.lng, isNew: false, fileName: it.src.split("/").pop() };
+  });
+  var selected = null;   // currently edited entry
+  var picking = false;   // map-click-to-place armed
+
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fmtDate(d) {
+    if (!d || isNaN(d.getTime())) return "";
+    return MONTHS[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+  }
+  function q(s) { return JSON.stringify(s); }
+
+  /* One data-file line. Only includes fields that have values,
+     matching the style of snapshots-data.js. */
+  function entryFor(it) {
+    var parts = ['type: ' + q(it.type), 'src: ' + q(it.src)];
+    if (it.caption) parts.push('caption: ' + q(it.caption));
+    if (it.date) parts.push('date: ' + q(it.date));
+    if (typeof it.lat === "number" && typeof it.lng === "number") {
+      parts.push('lat: ' + it.lat, 'lng: ' + it.lng);
+    }
+    if (it.loc) parts.push('loc: ' + q(it.loc));
+    return '    { ' + parts.join(', ') + ' },';
+  }
+
+  function fullFile() {
+    var head = '/* Snapshots data — edited with add-photos.html. Newest first. */\nwindow.SNAPSHOTS = [\n';
+    return head + state.map(entryFor).join('\n') + '\n];\n';
+  }
+
+  /* ---------- Map ---------- */
+  var map = null, pinLayer = null;
+  var hintEl = document.getElementById("mapHint");
+  if (typeof L === "undefined") {
+    document.getElementById("offlineWarn").hidden = false;
+  } else {
+    map = L.map("mgrMap", { scrollWheelZoom: false });
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19, attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics"
+    }).addTo(map);
+    map.setView([39.5, -105.5], 7);
+    map.on("click", function (e) {
+      if (!picking || !selected) return;
+      selected.lat = Math.round(e.latlng.lat * 1e6) / 1e6;
+      selected.lng = Math.round(e.latlng.lng * 1e6) / 1e6;
+      refreshPin(); syncForm(); updateMoveList();
+      setPicking(false);
+    });
+  }
+  function refreshPin() {
+    if (!map) return;
+    if (pinLayer) { map.removeLayer(pinLayer); pinLayer = null; }
+    if (selected && typeof selected.lat === "number") {
+      pinLayer = L.circleMarker([selected.lat, selected.lng], {
+        radius: 8, color: "#fff", weight: 2, fillColor: "#0071e3", fillOpacity: 1
+      }).addTo(map);
+      map.setView([selected.lat, selected.lng], Math.max(map.getZoom(), 10));
+    }
+  }
+  function setPicking(on) {
+    picking = on;
+    document.body.classList.toggle("picking", on);
+    document.querySelectorAll(".pickbtn").forEach(function (b) {
+      b.classList.toggle("is-on", on && b.dataset.on === "1");
+    });
+    hintEl.textContent = on
+      ? "Click anywhere on the map to drop the pin."
+      : "Select a photo, then click the map to move its pin.";
+  }
+
+  /* ---------- Editor cards ---------- */
+  var newList = document.getElementById("newList");
+  var locHints = document.getElementById("locHints");
+
+  function refreshLocHints() {
+    var seen = {};
+    locHints.innerHTML = "";
+    state.forEach(function (it) {
+      if (it.loc && !seen[it.loc]) {
+        seen[it.loc] = true;
+        var o = document.createElement("option");
+        o.value = it.loc;
+        locHints.appendChild(o);
+      }
+    });
+  }
+
+  function cardFor(it) {
+    var card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      '<div class="card__top">' +
+        '<img alt="">' +
+        '<div><p class="card__name"></p><p class="card__tag"></p></div>' +
+      '</div>' +
+      '<div class="field"><label>Caption</label><input data-f="caption" placeholder="Sunrise, Zion National Park"></div>' +
+      '<div class="field field--row"><div><label>Date</label><input data-f="date" placeholder="Jul 4, 2026"></div>' +
+      '<div><label>Type</label><select data-f="type"><option value="photo">Photo (iPhone)</option><option value="film">Film scan</option></select></div></div>' +
+      '<div class="field"><label>Place name</label><input data-f="loc" list="locHints" placeholder="Angels Landing, Zion National Park, UT"></div>' +
+      '<div class="field field--row"><div><label>Latitude</label><input data-f="lat" inputmode="decimal" placeholder="—"></div>' +
+      '<div><label>Longitude</label><input data-f="lng" inputmode="decimal" placeholder="—"></div></div>' +
+      '<div class="btnrow">' +
+        '<button class="btn btn--small btn--pick pickbtn" data-on="1">Click map to set pin</button>' +
+        (it.isNew ? '<button class="btn btn--small btn--danger rmbtn">Remove</button>' : '') +
+      '</div>';
+    var img = card.querySelector("img");
+    img.src = it.objectURL || it.src;
+    img.alt = it.fileName;
+    card.querySelector(".card__name").textContent = it.fileName;
+    card.querySelector(".card__tag").textContent =
+      (it.isNew ? "NEW · " : "") + it.type.toUpperCase() +
+      (typeof it.lat === "number" ? " · PINNED" : " · NO PIN");
+    card.querySelectorAll("[data-f]").forEach(function (input) {
+      var f = input.dataset.f;
+      if (f === "lat" || f === "lng") input.value = typeof it[f] === "number" ? it[f] : "";
+      else input.value = it[f] || "";
+      if (f === "type") input.value = it.type;
+      input.addEventListener("input", function () {
+        if (f === "lat" || f === "lng") {
+          var v = parseFloat(input.value);
+          it[f] = isNaN(v) ? undefined : v;
+        } else { it[f] = input.value; }
+        refreshPin(); updateMoveList();
+      });
+    });
+    card.querySelector(".pickbtn").addEventListener("click", function () {
+      select(it, card);
+      setPicking(true);
+    });
+    var rm = card.querySelector(".rmbtn");
+    if (rm) rm.addEventListener("click", function () {
+      state.splice(state.indexOf(it), 1);
+      if (it.objectURL) URL.revokeObjectURL(it.objectURL);
+      if (selected === it) selected = null;
+      card.remove(); refreshLocHints(); updateMoveList();
+    });
+    card.addEventListener("click", function () { select(it, card); });
+    it.card = card;
+    return card;
+  }
+
+  function select(it, card) {
+    selected = it;
+    document.querySelectorAll(".card.is-selected").forEach(function (c) { c.classList.remove("is-selected"); });
+    if (card) card.classList.add("is-selected");
+    refreshPin();
+  }
+  function syncForm() {
+    if (!selected || !selected.card) return;
+    var card = selected.card;
+    card.querySelector('[data-f="lat"]').value = typeof selected.lat === "number" ? selected.lat : "";
+    card.querySelector('[data-f="lng"]').value = typeof selected.lng === "number" ? selected.lng : "";
+    card.querySelector(".card__tag").textContent =
+      (selected.isNew ? "NEW · " : "") + selected.type.toUpperCase() +
+      (typeof selected.lat === "number" ? " · PINNED" : " · NO PIN");
+  }
+
+  /* ---------- New uploads with iPhone EXIF auto-read ---------- */
+  document.getElementById("filePick").addEventListener("change", function (e) {
+    Array.prototype.forEach.call(e.target.files, function (file) {
+      if (!file.type.match(/^image\//)) return;
+      var it = { type: "photo", src: "snapshots/" + file.name,
+        caption: "", date: "", loc: "", lat: undefined, lng: undefined,
+        isNew: true, fileName: file.name,
+        objectURL: URL.createObjectURL(file) };
+      state.unshift(it);
+      var card = cardFor(it);
+      newList.prepend(card);
+      select(it, card);
+      if (window.exifr) {
+        window.exifr.parse(file, { pick: ["latitude", "longitude", "DateTimeOriginal", "CreateDate"] })
+          .then(function (ex) {
+            if (!ex) return;
+            if (typeof ex.latitude === "number") {
+              it.lat = Math.round(ex.latitude * 1e6) / 1e6;
+              it.lng = Math.round(ex.longitude * 1e6) / 1e6;
+            }
+            var d = ex.DateTimeOriginal || ex.CreateDate;
+            if (d) it.date = fmtDate(d instanceof Date ? d : new Date(d));
+            refreshPin(); syncForm(); refreshLocHints(); updateMoveList();
+          }).catch(function () { /* film scans and stripped files: manual pin */ });
+      }
+    });
+    e.target.value = "";
+    refreshLocHints();
+  });
+
+  /* ---------- Existing photos: search + edit pins ---------- */
+  var existList = document.getElementById("existList");
+  var existSearch = document.getElementById("existSearch");
+  document.getElementById("existCount").textContent = state.length;
+
+  function renderExisting(filter) {
+    existList.innerHTML = "";
+    var needle = (filter || "").toLowerCase();
+    state.filter(function (it) { return !it.isNew; }).forEach(function (it) {
+      var hay = [it.fileName, it.caption, it.loc, it.date].join(" ").toLowerCase();
+      if (needle && hay.indexOf(needle) < 0) return;
+      var row = document.createElement("div");
+      row.className = "existrow";
+      var img = document.createElement("img");
+      img.src = it.src; img.loading = "lazy"; img.alt = "";
+      var info = document.createElement("div");
+      var name = document.createElement("p");
+      name.textContent = it.fileName;
+      var meta = document.createElement("p");
+      meta.className = "meta";
+      meta.textContent = [it.loc, it.date].filter(Boolean).join(" · ") || "no details";
+      info.appendChild(name); info.appendChild(meta);
+      var btn = document.createElement("button");
+      btn.className = "btn btn--small btn--ghost";
+      btn.textContent = "Edit pin";
+      btn.addEventListener("click", function () {
+        var card = cardFor(it);
+        newList.prepend(card);
+        document.getElementById("existWrap").open = false;
+        select(it, card);
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      row.appendChild(img); row.appendChild(info); row.appendChild(btn);
+      existList.appendChild(row);
+    });
+  }
+  existSearch.addEventListener("input", function () { renderExisting(existSearch.value); });
+
+  /* ---------- Export ---------- */
+  var outPreview = document.getElementById("outPreview");
+  function updateMoveList() {
+    var fresh = state.filter(function (it) { return it.isNew; });
+    var el = document.getElementById("moveList");
+    if (!fresh.length) { el.textContent = "No new photos yet."; return; }
+    el.innerHTML = "<strong>Before publishing, move these files into the snapshots/ folder:</strong><br>" +
+      fresh.map(function (it) { return "snapshots/" + it.fileName; }).join("<br>");
+    var lines = state.filter(function (it) { return it.isNew; }).map(entryFor);
+    outPreview.hidden = false;
+    outPreview.textContent = lines.join("\n");
+  }
+  document.getElementById("dlBtn").addEventListener("click", function () {
+    var blob = new Blob([fullFile()], { type: "text/javascript" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "snapshots-data.js";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    updateMoveList();
+  });
+  document.getElementById("copyBtn").addEventListener("click", function (e) {
+    var lines = state.filter(function (it) { return it.isNew; }).map(entryFor).join("\n");
+    if (!lines) return;
+    var done = function () { e.target.textContent = "Copied!"; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lines).then(done, function () {});
+    }
+  });
+
+  refreshLocHints();
+  renderExisting("");
+})();
+</script>
+</body>
+</html>

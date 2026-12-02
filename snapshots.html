@@ -1,330 +1,298 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snapshots — Nathaniel Ramirez</title>
-    <meta name="description" content="Photos and videos from Nathaniel Ramirez's life outside the code — hikes, builds, experiments, and everything that doesn't make it into a repo.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snapshots — Nathaniel Ramirez</title>
+<meta name="description" content="Photos and film from Nathaniel Ramirez's life outside the code — hikes, builds, and everyday moments, mapped to the places they happened.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="snapshots.css">
 </head>
 <body>
-    <!-- ===================== NAV ===================== -->
-    <header class="nav" id="nav">
-        <a href="index.html" class="nav__brand" aria-label="Home"><span class="brand-hex">N</span><span class="brand-name">Nathaniel Ramirez</span></a>
-        <nav class="nav__links">
-            <a href="index.html#about">About</a>
-            <a href="index.html#projects">Projects</a>
-            <a href="index.html#vibe">Vibe Check</a>
-            <div class="nav__item">
-                <a href="index.html#experience">Experience <span class="nav__caret">▾</span></a>
-                <div class="nav__dropdown">
-                    <a href="index.html#research">Research &amp; Publications</a>
-                    <a href="index.html#leadership">Leadership &amp; Teaching</a>
-                </div>
-            </div>
-            <a href="snapshots.html" class="is-active">Snapshots</a>
-            <a href="index.html#contact">Contact</a>
-        </nav>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-            <span class="theme-toggle__icon">☀︎</span>
-        </button>
-    </header>
 
-    <main>
-        <!-- ===================== SNAPSHOTS ===================== -->
-        <section class="section" id="snapshots">
-            <div class="container">
-                <div class="section__head reveal is-visible">
-                    <p class="section__eyebrow">Life outside the repo</p>
-                    <h2 class="section__title">Snapshots</h2>
-                    <p class="section__lead">
-                        Not everything I make is software. Photos and videos from hikes, builds,
-                        experiments, and the everyday stuff that never gets posted anywhere — until now.
-                    </p>
-                </div>
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__mark" href="index.html" aria-label="Back to portfolio">NR</a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="index.html#builds">Builds</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#research">Research</a>
+      <a href="index.html#photos" aria-current="true">Photos</a>
+      <a href="index.html#about">About</a>
+    </nav>
+    <a class="nav__cta" href="index.html#contact">Contact</a>
+  </div>
+</header>
 
-                <div class="filters" id="snapFilters">
-                    <button class="filter is-active" data-filter="all">All</button>
-                    <button class="filter" data-filter="film">Film</button>
-                    <button class="filter" data-filter="photo">Photos</button>
-                    <button class="filter" data-filter="video">Videos</button>
-                </div>
+<main>
+  <section class="snap-hero">
+    <div class="wrap">
+      <p class="archive-eyebrow">N. Ramirez — field archive</p>
+      <h1>Field <em>notes</em>.</h1>
+      <p id="snapCount">Life outside the repo.</p>
+    </div>
+  </section>
 
-                <div class="snapmap-wrap" id="snapMapWrap" hidden>
-                    <div id="snapMap"></div>
-                    <p class="snapmap-hint">📍 Every pin is a photo — click one to see it.</p>
-                </div>
+  <section>
+    <div class="wrap">
+      <div class="mapcard">
+        <div id="snapMap"></div>
+      </div>
+      <p class="maphint">Every pin is a photo — select one to see it. Select a thumbnail below to fly there.</p>
+      <div class="strip" id="placeStrip"></div>
+    </div>
+  </section>
 
-                <div class="hexgrid" id="snapGrid"></div>
-                <div class="snapgrid" id="videoStrip"></div>
+  <section>
+    <div class="wrap">
+      <div class="chips" id="typeChips">
+        <button class="chip is-active" data-filter="all">All</button>
+        <button class="chip" data-filter="photo">Photos</button>
+        <button class="chip" data-filter="film">Film</button>
+      </div>
+      <div class="chips chips--places" id="placeChips" aria-label="Filter by place"></div>
+      <div class="lib" id="libGrid"></div>
+      <p class="lib__empty" id="libEmpty" hidden>Nothing with that filter yet.</p>
+      <div id="libMore" aria-hidden="true"></div>
+    </div>
+  </section>
+</main>
 
-                <div class="snap-empty" id="snapEmpty" hidden>
-                    <p><strong>Nothing here yet — but not for long.</strong></p>
-                    <p>I'm gathering the photos and videos worth sharing. Check back soon.</p>
-                </div>
-            </div>
-        </section>
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <span>© <span id="year"></span> Nathaniel Ramirez</span>
+    <a href="index.html">← Back to portfolio</a>
+  </div>
+</footer>
 
-        <!-- Lightbox: expanded photo view, same page -->
-        <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Expanded photo">
-            <button class="lightbox__close" id="lightboxClose" aria-label="Close expanded photo">✕</button>
-            <figure class="lightbox__figure">
-                <img class="lightbox__img" id="lightboxImg" src="" alt="">
-                <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
-            </figure>
-        </div>
+<!-- Full-screen viewer -->
+<div class="viewer viewer--photo" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="pview__top">
+    <p id="viewerCount"></p>
+    <button id="viewerClose">Close ✕</button>
+  </div>
+  <button class="pview__arrow pview__arrow--prev" id="viewerPrev" aria-label="Previous photo">‹</button>
+  <div class="pview__stage">
+    <img id="viewerImg" alt="">
+  </div>
+  <button class="pview__arrow pview__arrow--next" id="viewerNext" aria-label="Next photo">›</button>
+  <div class="pview__cap">
+    <p id="viewerCaption"></p>
+    <p id="viewerMeta"></p>
+  </div>
+</div>
 
-    </main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="snapshots-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
 
-    <footer class="footer">
-        <div class="container footer__inner">
-            <span>© <span id="year"></span> Nathaniel Ramirez</span>
-            <a href="index.html" class="footer__top">← Back to main page</a>
-        </div>
-    </footer>
+  /* Photos and film only — videos are excluded entirely. */
+  var items = (window.SNAPSHOTS || []).filter(function (it) {
+    return String(it.type || "photo").toLowerCase() !== "video";
+  }).map(function (it) {
+    var t = String(it.type || "photo").toLowerCase();
+    return { type: t === "film" ? "film" : "photo",
+      src: it.src, caption: it.caption || "",
+      date: it.date || "", loc: it.loc || "",
+      lat: it.lat, lng: it.lng,
+      geo: typeof it.lat === "number" && typeof it.lng === "number" };
+  });
+  var geo = items.filter(function (it) { return it.geo; });
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-    <script src="bees.js"></script>
-    <script src="snapshots-data.js"></script>
-    <script>
-    /* Self-contained page script: theme toggle + gallery render + filters.
-       (Deliberately not using script.js — that file expects main-page elements.) */
-    (function () {
-        "use strict";
+  document.getElementById("snapCount").textContent =
+    items.length + " moments · " + geo.length + " pinned to the map.";
 
-        /* ---------- Theme toggle (shares the same saved preference) ---------- */
-        var root = document.documentElement;
-        var toggle = document.getElementById("themeToggle");
-        var icon = toggle.querySelector(".theme-toggle__icon");
-        var stored = localStorage.getItem("theme");
-        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        setTheme(stored || (prefersDark ? "dark" : "light"));
-        toggle.addEventListener("click", function () {
-            var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-            setTheme(next);
-            localStorage.setItem("theme", next);
-        });
-        function setTheme(mode) {
-            root.setAttribute("data-theme", mode);
-            icon.textContent = mode === "dark" ? "☾" : "☀︎";
-        }
+  /* ---------- Library grid, rendered in chunks for speed ---------- */
+  var PAGE = 48;
+  var grid = document.getElementById("libGrid");
+  var empty = document.getElementById("libEmpty");
+  var sentinel = document.getElementById("libMore");
+  var activeType = "all", activePlace = "all";
+  var filtered = [], rendered = 0, visible = [];
 
-        /* ---------- Lightbox (same-page expanded photo view) ---------- */
-        var lb = document.getElementById("lightbox");
-        var lbImg = document.getElementById("lightboxImg");
-        var lbCap = document.getElementById("lightboxCaption");
-        var lbClose = document.getElementById("lightboxClose");
+  function makeCell(it) {
+    var cell = document.createElement("button");
+    cell.className = "cell" + (it.type === "film" ? " cell--film" : "");
+    cell.setAttribute("aria-label", it.caption || it.loc || "Snapshot");
+    var img = document.createElement("img");
+    img.src = it.src; img.loading = "lazy"; img.decoding = "async";
+    img.alt = it.caption || it.loc || "Snapshot";
+    cell.appendChild(img);
+    var veilText = [it.caption, [it.loc, it.date].filter(Boolean).join(" · ")]
+      .filter(Boolean).join(" — ");
+    if (veilText) {
+      var veil = document.createElement("span");
+      veil.className = "cell__veil";
+      veil.textContent = veilText;
+      cell.appendChild(veil);
+    }
+    cell.addEventListener("click", function () { openViewer(it); });
+    return cell;
+  }
 
-        function openLightbox(src, caption, meta) {
-            lbImg.src = src;
-            lbImg.alt = caption || "Expanded photo";
-            lbCap.innerHTML = "";
-            if (caption) {
-                var c = document.createElement("div");
-                c.className = "lightbox__cap-main";
-                c.textContent = caption;
-                lbCap.appendChild(c);
-            }
-            if (meta) {
-                var m = document.createElement("div");
-                m.className = "lightbox__cap-meta";
-                m.textContent = meta;
-                lbCap.appendChild(m);
-            }
-            lb.hidden = false;
-            document.body.classList.add("lightbox-open");
-            lbClose.focus();
-        }
-        function closeLightbox() {
-            lb.hidden = true;
-            lbImg.src = "";
-            document.body.classList.remove("lightbox-open");
-        }
-        lbClose.addEventListener("click", closeLightbox);
-        lb.addEventListener("click", function (e) {
-            // click anywhere outside the image itself closes it
-            if (e.target !== lbImg) closeLightbox();
-        });
-        document.addEventListener("keydown", function (e) {
-            if (e.key === "Escape" && !lb.hidden) closeLightbox();
-        });
-        // Map popup thumbnails open the lightbox too (delegated — popups are dynamic)
-        document.addEventListener("click", function (e) {
-            var t = e.target;
-            if (t && t.classList && t.classList.contains("snap-popup__img")) {
-                openLightbox(t.src, t.dataset.caption, t.dataset.meta);
-            }
-        });
+  function renderMore() {
+    var frag = document.createDocumentFragment();
+    var end = Math.min(rendered + PAGE, filtered.length);
+    for (var i = rendered; i < end; i++) frag.appendChild(makeCell(filtered[i]));
+    grid.appendChild(frag);
+    rendered = end;
+    sentinel.style.display = rendered < filtered.length ? "" : "none";
+  }
 
-        /* ---------- Render the gallery from snapshots-data.js ---------- */
-        var items = window.SNAPSHOTS || [];
-        var grid = document.getElementById("snapGrid");
-        var empty = document.getElementById("snapEmpty");
-        var geoItems = [];
+  function applyFilter() {
+    filtered = items.filter(function (it) {
+      return (activeType === "all" || it.type === activeType) &&
+             (activePlace === "all" || it.loc === activePlace);
+    });
+    visible = filtered.slice();
+    grid.innerHTML = "";
+    rendered = 0;
+    empty.hidden = filtered.length > 0;
+    renderMore();
+  }
 
-        var videoStrip = document.getElementById("videoStrip");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) renderMore();
+    }, { rootMargin: "600px" }).observe(sentinel);
+  } else {
+    PAGE = items.length;
+  }
 
-        if (!items.length) {
-            empty.hidden = false;
-            document.getElementById("snapFilters").style.display = "none";
-        } else {
-            items.forEach(function (item) {
-                var type = String(item.type || "photo").toLowerCase();
-                if (type !== "video" && type !== "film") type = "photo";
-                var hasGeo = typeof item.lat === "number" && typeof item.lng === "number";
-                var metaLine = [item.loc, item.date].filter(Boolean).join(" · ");
+  document.getElementById("typeChips").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-filter]");
+    if (!b) return;
+    this.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("is-active"); });
+    b.classList.add("is-active");
+    activeType = b.dataset.filter;
+    applyFilter();
+  });
 
-                if (type === "video") {
-                    // Videos keep a regular card (hexagons and player controls don't mix)
-                    var fig = document.createElement("figure");
-                    fig.className = "snap";
-                    fig.dataset.type = "video";
-                    var media = document.createElement("div");
-                    media.className = "snap__media";
-                    var v = document.createElement("video");
-                    v.src = item.src;
-                    v.controls = true;
-                    v.preload = "metadata";
-                    v.playsInline = true;
-                    media.appendChild(v);
-                    fig.appendChild(media);
-                    if (item.caption || item.date) {
-                        var body = document.createElement("figcaption");
-                        body.className = "snap__body";
-                        if (item.caption) {
-                            var c = document.createElement("div");
-                            c.className = "snap__caption"; c.textContent = item.caption;
-                            body.appendChild(c);
-                        }
-                        if (item.date) {
-                            var dd = document.createElement("div");
-                            dd.className = "snap__date"; dd.textContent = item.date;
-                            body.appendChild(dd);
-                        }
-                        fig.appendChild(body);
-                    }
-                    videoStrip.appendChild(fig);
-                    return;
-                }
+  /* ---------- Place chips, derived from the data ---------- */
+  var placeWrap = document.getElementById("placeChips");
+  var counts = {};
+  items.forEach(function (it) { if (it.loc) counts[it.loc] = (counts[it.loc] || 0) + 1; });
+  var top = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 7);
+  if (top.length) {
+    top.forEach(function (loc) {
+      var c = document.createElement("button");
+      c.className = "chip chip--place";
+      c.textContent = loc.split(",")[0] + " · " + counts[loc];
+      c.addEventListener("click", function () {
+        var on = c.classList.toggle("is-active");
+        placeWrap.querySelectorAll(".chip").forEach(function (x) { if (x !== c) x.classList.remove("is-active"); });
+        activePlace = on ? loc : "all";
+        applyFilter();
+      });
+      placeWrap.appendChild(c);
+    });
+  } else { placeWrap.style.display = "none"; }
 
-                // Photos & film become honeycomb cells 🍯
-                var cell = document.createElement("figure");
-                cell.className = "hex";
-                cell.dataset.type = type;
+  /* ---------- Map first: OpenStreetMap tiles, no key needed ---------- */
+  var map = null, markers = [];
+  function initMap() {
+    if (map || !geo.length) return;
+    if (typeof L === "undefined") {
+      document.getElementById("snapMap").innerHTML =
+        "<p style='padding:40px 24px;color:#6e6e73'>Map unavailable offline — the photo library below still works.</p>";
+      return;
+    }
+    map = L.map("snapMap", { scrollWheelZoom: false });
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics"
+    }).addTo(map);
+    var bounds = [];
+    var strip = document.getElementById("placeStrip");
+    geo.forEach(function (it) {
+      var m = L.circleMarker([it.lat, it.lng], {
+        radius: 7, color: "#fff", weight: 2, fillColor: "#1d1d1f", fillOpacity: 1
+      }).addTo(map);
+      var meta = [it.loc, it.date].filter(Boolean).join(" · ");
+      m.bindPopup("<div class='pop'><img class='pop__img' src='" + it.src + "' alt=''>" +
+        (it.caption ? "<p class='pop__cap'>" + it.caption + "</p>" : "") +
+        (meta ? "<p class='pop__meta'>" + meta + "</p>" : "") + "</div>");
+      m.on("popupopen", function () {
+        var el = document.querySelector(".pop__img");
+        if (el) el.addEventListener("click", function () { openViewer(it); });
+      });
+      markers.push(m);
+      bounds.push([it.lat, it.lng]);
+      var th = document.createElement("button");
+      th.className = "strip__thumb";
+      th.setAttribute("aria-label", it.loc || it.caption || "Pinned photo");
+      var ti = document.createElement("img");
+      ti.src = it.src; ti.loading = "lazy"; ti.decoding = "async"; ti.alt = "";
+      th.appendChild(ti);
+      th.addEventListener("click", function () {
+        map.setView([it.lat, it.lng], 12, { animate: true });
+        markers[geo.indexOf(it)].openPopup();
+      });
+      strip.appendChild(th);
+    });
+    map.fitBounds(bounds, { padding: [36, 36], maxZoom: 11 });
+  }
+  initMap();
 
-                var inner = document.createElement("div");
-                inner.className = "hex__in";
-                var clip = document.createElement("div");
-                clip.className = "hex__clip";
-                inner.appendChild(clip);
-                var img = document.createElement("img");
-                img.src = item.src;
-                img.loading = "lazy";
-                img.alt = item.caption || "Snapshot";
-                clip.appendChild(img);
+  /* ---------- Full-screen viewer with prev/next ---------- */
+  var viewer = document.getElementById("viewer");
+  var vImg = document.getElementById("viewerImg");
+  var vCap = document.getElementById("viewerCaption");
+  var vMeta = document.getElementById("viewerMeta");
+  var vCount = document.getElementById("viewerCount");
+  var current = 0, lastFocus = null;
 
-                if (type === "film") {
-                    var badge = document.createElement("span");
-                    badge.className = "hex__badge";
-                    badge.textContent = "🎞";
-                    badge.title = "Film";
-                    clip.appendChild(badge);
-                }
+  function render() {
+    var it = visible[current];
+    if (!it) return;
+    vImg.src = it.src;
+    vImg.alt = it.caption || it.loc || "Snapshot";
+    vCap.textContent = it.caption || "";
+    vMeta.textContent = [it.loc, it.date].filter(Boolean).join(" · ");
+    vCount.textContent = (current + 1) + " of " + visible.length;
+  }
+  function openViewer(it) {
+    var idx = visible.indexOf(it);
+    current = idx < 0 ? 0 : idx;
+    lastFocus = document.activeElement;
+    viewer.hidden = false;
+    document.body.style.overflow = "hidden";
+    render();
+    document.getElementById("viewerClose").focus();
+  }
+  function step(d) {
+    if (!visible.length) return;
+    current = (current + d + visible.length) % visible.length;
+    render();
+  }
+  function closeViewer() {
+    viewer.hidden = true;
+    document.body.style.overflow = "";
+    vImg.removeAttribute("src");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.getElementById("viewerClose").addEventListener("click", closeViewer);
+  document.getElementById("viewerPrev").addEventListener("click", function () { step(-1); });
+  document.getElementById("viewerNext").addEventListener("click", function () { step(1); });
+  viewer.addEventListener("click", function (e) {
+    if (e.target === viewer || e.target.classList.contains("pview__stage")) closeViewer();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (viewer.hidden) return;
+    if (e.key === "Escape") closeViewer();
+    else if (e.key === "ArrowLeft") step(-1);
+    else if (e.key === "ArrowRight") step(1);
+  });
 
-                var overlay = document.createElement("div");
-                overlay.className = "hex__overlay";
-                if (item.caption) {
-                    var oc = document.createElement("div");
-                    oc.className = "hex__cap"; oc.textContent = item.caption;
-                    overlay.appendChild(oc);
-                }
-                if (metaLine) {
-                    var om = document.createElement("div");
-                    om.className = "hex__meta"; om.textContent = (hasGeo ? "📍 " : "") + metaLine;
-                    overlay.appendChild(om);
-                }
-                clip.appendChild(overlay);
-
-                cell.addEventListener("click", (function (it) {
-                    return function () {
-                        openLightbox(it.src, it.caption,
-                            [it.loc, it.date].filter(Boolean).join(" · "));
-                    };
-                })(item));
-
-                cell.appendChild(inner);
-                if (hasGeo) geoItems.push(item);
-                grid.appendChild(cell);
-            });
-
-            window.layoutHoneycomb(grid);
-            window.addEventListener("resize", function () { window.layoutHoneycomb(grid); });
-        }
-
-        /* ---------- Map (Leaflet + OpenStreetMap — free, no API key) ---------- */
-        var markers = [];
-        function focusPin(idx) {
-            var wrap = document.getElementById("snapMapWrap");
-            if (wrap.hidden || !markers[idx]) return;
-            wrap.scrollIntoView({ behavior: "smooth", block: "center" });
-            setTimeout(function () {
-                map.setView(markers[idx].getLatLng(), 13, { animate: true });
-                markers[idx].openPopup();
-            }, 400);
-        }
-
-        var map = null;
-        if (geoItems.length && typeof L !== "undefined") {
-            var wrap = document.getElementById("snapMapWrap");
-            wrap.hidden = false;
-            map = L.map("snapMap", { scrollWheelZoom: false });
-            L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                maxZoom: 19,
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            }).addTo(map);
-
-            var bounds = [];
-            geoItems.forEach(function (item) {
-                var m = L.marker([item.lat, item.lng]).addTo(map);
-                var html = '<div class="snap-popup">' +
-                    '<img class="snap-popup__img" src="' + item.src + '" alt="" ' +
-                    'data-caption="' + (item.caption || "").replace(/"/g, "&quot;") + '" ' +
-                    'data-meta="' + [item.loc, item.date].filter(Boolean).join(" · ").replace(/"/g, "&quot;") + '">' +
-                    (item.caption ? '<div class="snap-popup__cap">' + item.caption + "</div>" : "") +
-                    ((item.loc || item.date) ? '<div class="snap-popup__meta">' +
-                        [item.loc, item.date].filter(Boolean).join(" · ") + "</div>" : "") +
-                    "</div>";
-                m.bindPopup(html, { minWidth: 180 });
-                markers.push(m);
-                bounds.push([item.lat, item.lng]);
-            });
-            map.fitBounds(bounds, { padding: [40, 40], maxZoom: 12 });
-        }
-
-        /* ---------- Photo / video filters ---------- */
-        var filters = document.querySelectorAll("#snapFilters .filter");
-        filters.forEach(function (btn) {
-            btn.addEventListener("click", function () {
-                filters.forEach(function (f) { f.classList.remove("is-active"); });
-                btn.classList.add("is-active");
-                var cat = btn.dataset.filter;
-                document.querySelectorAll(".hex").forEach(function (s) {
-                    s.classList.toggle("is-hidden", cat !== "all" && s.dataset.type !== cat);
-                });
-                document.querySelectorAll(".snap").forEach(function (s) {
-                    s.classList.toggle("is-hidden", cat !== "all" && s.dataset.type !== cat);
-                });
-                window.layoutHoneycomb(grid);
-            });
-        });
-
-        /* ---------- Footer year ---------- */
-        document.getElementById("year").textContent = new Date().getFullYear();
-    })();
-    </script>
+  applyFilter();
+})();
+</script>
 </body>
 </html>

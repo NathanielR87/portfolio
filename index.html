@@ -1,475 +1,288 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- EDIT: Update the title and description with your name -->
-    <title>Nathaniel Ramirez — Portfolio</title>
-    <meta name="description" content="Personal portfolio of Nathaniel Ramirez — software engineer working across backend systems, data engineering, AI, and immersive tech.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nathaniel Ramirez — Air Quality · Data · XR</title>
+<meta name="description" content="Nathaniel Ramirez — Air Quality Manager and Research Analyst (CU Boulder), CS grad building software for air quality, data, and immersive tech. Try the builds right here.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- ===================== NAV ===================== -->
-    <header class="nav" id="nav">
-        <a href="#hero" class="nav__brand" aria-label="Home"><span class="brand-hex">N</span><span class="brand-name">Nathaniel Ramirez</span></a>
-        <nav class="nav__links">
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#vibe">Vibe Check</a>
-            <div class="nav__item">
-                <a href="#experience">Experience <span class="nav__caret">▾</span></a>
-                <div class="nav__dropdown">
-                    <a href="#research">Research &amp; Publications</a>
-                    <a href="#leadership">Leadership &amp; Teaching</a>
-                </div>
-            </div>
-            <a href="snapshots.html">Snapshots</a>
-            <a href="#contact">Contact</a>
-        </nav>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-            <span class="theme-toggle__icon">☀︎</span>
-        </button>
-    </header>
 
-    <main>
-        <!-- ===================== HERO ===================== -->
-        <section class="hero" id="hero">
-            <div class="hero__glow" id="heroGlow" aria-hidden="true"></div>
-            <div class="container hero__inner">
-                <p class="hero__eyebrow">Hello, I'm</p>
-                <!-- EDIT: Your name -->
-                <h1 class="hero__name">Nathaniel Ramirez</h1>
-                <!-- The text after "I'm a " is animated by script.js. Edit the phrases there. -->
-                <p class="hero__tagline">I'm a <span class="typewriter" id="typewriter"></span><span class="cursor">|</span></p>
-                <p class="hero__intro">
-                I build intelligent software that connects data, people, and the physical world—from production backend systems and scientific research to immersive XR applications and self-hosted AI infrastructure.
-                </p>
-                <div class="hero__cta">
-                    <a href="#projects" class="btn btn--primary">View my work</a>
-                    <a href="#contact" class="btn btn--ghost">Get in touch</a>
-                </div>
-            </div>
-            <a href="#about" class="hero__scroll" aria-label="Scroll down">↓</a>
-        </section>
+<header class="nav" id="topnav">
+  <div class="nav__inner">
+    <a class="nav__mark" href="#top" aria-label="Back to top">NR</a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#builds">Builds</a>
+      <a href="#experience">Experience</a>
+      <a href="#research">Research</a>
+      <a href="#photos">Photos</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="nav__cta" href="#contact">Contact</a>
+  </div>
+</header>
 
-        <!-- ===================== ABOUT ===================== -->
-        <section class="section" id="about">
-            <div class="container about">
-                <div class="about__side reveal">
-                    <div class="about__photo">
-                        <!-- EDIT: Replace with your photo. Drop an image named "profile.jpg" next to this file. -->
-                        <img src="mainPagePhotos/profile.png" alt="Portrait of Nathaniel Ramirez"
-                             onerror="this.style.display='none';this.parentNode.classList.add('about__photo--placeholder');">
-                        <span class="about__photo-fallback">Your<br>Photo</span>
-                    </div>
+<main id="top">
 
-                    <div class="sidecard">
-                        <h4 class="sidecard__title">⬡ Education</h4>
-                        <p class="sidecard__main">B.S. in Computer Science</p>
-                        <p class="sidecard__meta">University of Colorado Boulder · 2019 – 2024</p>
-                    </div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero__kicker">Nathaniel Ramirez · Brighton, Colorado</p>
+      <h1 class="hero__title">Healthy air,<br>made visible.</h1>
+      <p class="hero__sub">I'm an Air Quality Manager and Research Analyst at CU Boulder's Hernandez Aerobiology Lab — and a CS grad building software that helps people see and understand the air around them.</p>
+      <p class="hero__links">
+        <a href="#builds">Explore the builds <span aria-hidden="true">›</span></a>
+        <a href="https://github.com/NathanielR87" target="_blank" rel="noopener">GitHub <span aria-hidden="true">›</span></a>
+      </p>
+      <dl class="hero__stats">
+        <div><dt>11</dt><dd>schools monitored</dd></div>
+        <div><dt>158</dt><dd>monitors in the field</dd></div>
+        <div><dt>90%</dt><dd>device online rate, up from 70%</dd></div>
+        <div><dt>80%</dt><dd>of lab data via my pipelines</dd></div>
+      </dl>
+    </div>
+  </section>
 
-                    <div class="sidecard">
-                        <h4 class="sidecard__title">⬡ Certifications</h4>
-                        <ul class="sidecard__list">
-                            <li><a href="Certificate/Coursera%20VO7MRTK90UOZ.pdf" target="_blank" rel="noopener">Google AI Essentials</a></li>
-                            <li><a href="Certificate/Coursera%20GZWDN9V1LR9M.pdf" target="_blank" rel="noopener">Foundations: Data, Data, Everywhere</a></li>
-                            <li><a href="Certificate/Coursera%20ND820RGNBCNS.pdf" target="_blank" rel="noopener">Ask Questions to Make Data-Driven Decisions</a></li>
-                            <li><a href="Certificate/Coursera%20E66TZHARGDLD.pdf" target="_blank" rel="noopener">Prepare Data for Exploration</a></li>
-                            <li><a href="Certificate/Coursera%2058O2L43XJS1B.pdf" target="_blank" rel="noopener">Process Data from Dirty to Clean</a></li>
-                            <li><a href="Certificate/Coursera%20OOUFFYV6A13T.pdf" target="_blank" rel="noopener">Analyze Data to Answer Questions</a></li>
-                            <li><a href="Certificate/Coursera%206YZHS5ZHMXKJ.pdf" target="_blank" rel="noopener">Foundations of User Experience (UX) Design</a></li>
-                            <li><a href="Certificate/GENAI_ACADEMY_AIIN5_CERT_417.pdf" target="_blank" rel="noopener">Intro to Generative AI — GenAI.academy</a></li>
-                        </ul>
-                    </div>
+  <!-- BUILDS -->
+  <section class="band" id="builds">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Builds</h2>
+        <p>Eight projects. The ones that run in a browser open right here — no setup, no install.</p>
+      </div>
+      <ol class="builds">
+        <li class="build build--live">
+          <div class="build__art"><span class="build__glyph" aria-hidden="true">◍</span></div>
+          <div class="build__main">
+            <p class="build__flag">Try it live — runs on this page</p>
+            <h3>CareerOS — AI Job Application System</h3>
+            <p class="build__stack">AI agents · HTML / CSS / JS</p>
+            <p>An agent pipeline that searches real job boards, verifies each posting is still live, then tailors a resume and cover letter per posting from one master resume — organized in a review dashboard.</p>
+            <p class="build__actions">
+              <button class="btn" data-demo="careeros-demo.html" data-title="CareerOS — live demo">Try the demo</button>
+              <a class="morelink" href="careeros-demo.html" target="_blank" rel="noopener">Open full page <span aria-hidden="true">›</span></a>
+            </p>
+          </div>
+        </li>
+        <li class="build">
+          <div class="build__art build__art--photo"><img src="mainPagePhotos/project-01.png" alt="3D classroom rendered by the scientific visualization app" loading="lazy"></div>
+          <div class="build__main">
+            <h3>Scientific Visualization Graphics App</h3>
+            <p class="build__stack">C · OpenGL / GLUT</p>
+            <p>An interactive 3D classroom built from scratch — custom lighting, multiple camera modes, texture mapping — to explore real-time rendering and visualize CO₂ and airflow.</p>
+            <p class="build__actions"><a class="morelink" href="https://github.com/NathanielR87/A-graphics-application-intended-to-support-scientific-visualization-and-deepen-understanding-of-real" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">›</span></a></p>
+          </div>
+        </li>
+        <li class="build">
+          <div class="build__art build__art--photo"><img src="mainPagePhotos/project-02.png" alt="VR Carnival game scene" loading="lazy"></div>
+          <div class="build__main">
+            <h3>VR Carnival</h3>
+            <p class="build__stack">Unity · C# · Google Cardboard</p>
+            <p>An immersive VR carnival: physics-based ball throwing, bottle-knockdown gameplay, and real-time score tracking.</p>
+            <p class="build__actions"><a class="morelink" href="https://github.com/NathanielR87/VR-Carnival-An-Immersive-Virtual-Reality-Carnival-Experience" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">›</span></a></p>
+          </div>
+        </li>
+        <li class="build">
+          <div class="build__art build__art--photo"><img src="mainPagePhotos/project-03.png" alt="Procedurally generated cat-shaped jigsaw puzzle" loading="lazy"></div>
+          <div class="build__main">
+            <h3>Procedural Laser-Cut Puzzle Generator</h3>
+            <p class="build__stack">Processing · Java</p>
+            <p>Generates unique laser-cuttable jigsaw puzzles with cat-shaped pieces — computational geometry meets digital fabrication.</p>
+            <p class="build__actions"><a class="morelink" href="https://github.com/NathanielR87/Procedural-Laser-Cut-Puzzle-Generator" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">›</span></a></p>
+          </div>
+        </li>
+        <li class="build">
+          <div class="build__art"><span class="build__glyph" aria-hidden="true">◎</span></div>
+          <div class="build__main">
+            <h3>AirRoomAR — iOS AR Air-Quality Visualizer</h3>
+            <p class="build__stack">Swift · SwiftUI · RealityKit · ARKit</p>
+            <p>My first Swift build: ARKit floor detection with RealityKit CO₂ spheres anchored in a real room. Example values (386 / 650 / 1,275 ppm) are theoretical — green under 800, yellow 800–1000, red above 1000 ppm.</p>
+            <p class="build__actions"><a class="morelink" href="https://github.com/NathanielR87/AirRoomAR" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">›</span></a></p>
+          </div>
+        </li>
+        <li class="build">
+          <div class="build__art"><span class="build__glyph" aria-hidden="true">≈</span></div>
+          <div class="build__main">
+            <h3>Classroom-Air-Quality-ML — Meta Hackathon 2026</h3>
+            <p class="build__stack">Python · ML · Streamlit</p>
+            <p>Daily classroom summaries, CO₂-decay ventilation estimates, health-based rating bands, and a model predicting HEPA on/off (0.690 on unseen schools vs 0.500 baseline) — plus a district dashboard and a browser VR classroom showing real room CO₂.</p>
+            <p class="build__actions"><a class="morelink" href="https://github.com/NathanielR87" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">›</span></a></p>
+          </div>
+        </li>
+        <li class="build">
+          <div class="build__art"><span class="build__glyph" aria-hidden="true">▣</span></div>
+          <div class="build__main">
+            <h3>Private AI Software Engineering Platform</h3>
+            <p class="build__stack">Ollama · Docker · Tailscale</p>
+            <p>A self-hosted AI dev environment: local models served by Ollama in Docker, wired into VS Code via Continue.dev, with Open WebUI for chat and Tailscale for secure remote access. Zero cloud inference.</p>
+          </div>
+        </li>
+        <li class="build">
+          <div class="build__art build__art--photo"><img src="mainPagePhotos/lifelight-poster.jpg" alt="LifeLight autonomous plant care robot poster" loading="lazy"></div>
+          <div class="build__main">
+            <h3>LifeLight — Autonomous Plant Care Robot</h3>
+            <p class="build__stack">Arduino · Embedded · Team PALS (5 engineers)</p>
+            <p>A robot that keeps a plant alive on its own: a photoresistor seeks the brightest light, an IR sensor guards ledges, and a moisture sensor pumps water to a healthy threshold. 8×8×8 in, under 8 lbs, ~1 hour autonomy, $75 budget.</p>
+            <p class="build__actions">
+              <button class="btn btn--ghost" data-poster="mainPagePhotos/lifelight-poster.jpg" data-title="LifeLight — project poster">View the poster</button>
+              <a class="morelink" href="mainPagePhotos/Final%20Poster%20LifeLight.pdf" target="_blank" rel="noopener">Full PDF <span aria-hidden="true">›</span></a>
+            </p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-                    <div class="sidecard">
-                        <h4 class="sidecard__title">⬡ Awards &amp; Honors</h4>
-                        <ul class="sidecard__list">
-                            <li>GoldShirt Engineering Scholar</li>
-                            <li>Dean's List · 4 semesters</li>
-                            <li>Best Newcomer Award — CU Boulder Hackathon</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="about__text reveal">
-                    <p class="section__eyebrow">About</p>
-                    <h2 class="section__title">A little about me</h2>
-                    <p>
-                    I'm a software engineer with a passion for building intelligent, interactive, and data-driven systems. My career has taken me through startup software engineering, environmental health research, embedded systems, and large-scale sensor networks, but the common thread has always been solving real-world problems through technology.
-                    </p>
+  <!-- EXPERIENCE -->
+  <section class="band band--dark" id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Experience</h2>
+        <p>Four roles, one thread: real-world problems, solved with data and technology.</p>
+      </div>
+      <ol class="roles">
+        <li>
+          <p class="roles__date">Mar 2026 — Present</p>
+          <h3>Air Quality Manager</h3>
+          <p class="roles__org">Adams County School District 14 · Commerce City, CO</p>
+          <p>Solo operator running IAQ monitoring across 11 schools (5,000+ students, 700 staff): 154 indoor + 4 outdoor monitors, ~350 HEPA units. Raised device online rates from 70% to 90%. Helped launch the program in 2024; now developing healthy-air curriculum and community data sharing.</p>
+        </li>
+        <li>
+          <p class="roles__date">May 2022 — Present</p>
+          <h3>Research Analyst</h3>
+          <p class="roles__org">Hernandez Aerobiology Lab, CU Boulder</p>
+          <p>Personally installed and handled 200 monitors in a 1,000+ deployment logging every minute. Python/R pipelines process ~80% of lab data. Co-author on classroom air-mixing research; presented at Indoor Air 2024 in Honolulu.</p>
+        </li>
+        <li>
+          <p class="roles__date">Jun 2023 — Jun 2024</p>
+          <h3>Software Engineer Intern / Senior Capstone</h3>
+          <p class="roles__org">DIGICLIPS Inc. · Lafayette, CO</p>
+          <p>Media search engine (TV, radio, print, social, podcasts) in a ~20-person, 4-university team. Built setup docs and a Docker workflow; diagnosed SQL zero/NULL loads halting ingestion and helped add skip-and-log handling.</p>
+        </li>
+        <li>
+          <p class="roles__date">Aug 2022 — May 2024</p>
+          <h3>Teaching Assistant (paid) — GEEN 1400, GEEN 2010</h3>
+          <p class="roles__org">CU Boulder School of Engineering</p>
+          <p>Classroom and office-hours support for first engineering projects: grading, lessons, coding, 3D printing, woodworking, metalworking, laser cutting, electronics, Arduino.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-                    <p>
-                    Professionally, I've developed cloud applications, built reusable Python data pipelines processing millions of environmental observations, integrated AI-powered software, and managed district-wide monitoring systems supporting thousands of students and staff. Outside of work, I enjoy exploring emerging technologies through projects in virtual reality, computer graphics, self-hosted AI infrastructure, and autonomous embedded systems.
-                    </p>
+  <!-- RESEARCH -->
+  <section class="band" id="research">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Research</h2>
+        <p>Peer-reviewed work from the lab and beyond.</p>
+      </div>
+      <ol class="papers">
+        <li>
+          <h3>Characterization and Control of Room Air Mixing Regimes in Public Elementary School Classrooms</h3>
+          <p class="papers__meta">K. Petrov, I. Chavarria Esquivel, N. Ramirez, A. Segur, M. Hernandez · Manuscript submitted 2025</p>
+          <p>Reusable Python/R ETL workflows for environmental monitoring data, distributed sensor-network validation, hypothesis and experimental design, statistical analysis, and technical writing.</p>
+        </li>
+        <li>
+          <h3>Coronal Heating as Determined by the Solar Flare Frequency Distribution</h3>
+          <p class="papers__meta">The Astrophysical Journal · 2023 · Contributor</p>
+          <p>Ran and debugged analysis code on a data subset. <a class="morelink" href="https://doi.org/10.3847/1538-4357/accc89" target="_blank" rel="noopener">DOI: 10.3847/1538-4357/accc89 <span aria-hidden="true">›</span></a></p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-                    <p>
-                    I'm particularly interested in Extended Reality (XR), artificial intelligence, computer graphics, and building software that helps people better understand and interact with complex systems.
-                    </p>
-
-<!--                    <div class="badges" aria-label="Things I love outside of work">-->
-<!--                        <span class="badge">🐝 Bees</span>-->
-<!--                        <span class="badge">🚗 BMW E30</span>-->
-<!--                        <span class="badge">🎮 Destiny 2</span>-->
-<!--                        <span class="badge">⚡ Pokémon</span>-->
-<!--                        <span class="badge">🎵 Music</span>-->
-<!--                        <span class="badge">📷 Film photography</span>-->
-<!--                    </div>-->
-
-                    <h3 class="about__subhead">Skills</h3>
-                    <div class="skillgroups">
-                        <div class="skillgroup">
-                            <span class="skillgroup__label">Languages</span>
-                            <div class="chips">
-                                <span class="chip">Python</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">C</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip">R</span><span class="chip">Bash</span>
-                                <span class="chip">Swfit</span>
-                                
-                            </div>
-                        </div>
-                        <div class="skillgroup">
-                            <span class="skillgroup__label">Software Engineering</span>
-                            <div class="chips">
-                                <span class="chip">Node.js</span><span class="chip">Angular</span><span class="chip">REST APIs</span><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">Linux</span><span class="chip">AWS</span><span class="chip">MySQL</span>
-                            </div>
-                        </div>
-                        <div class="skillgroup">
-                            <span class="skillgroup__label">Data Engineering</span>
-                            <div class="chips">
-                                <span class="chip">Pandas</span><span class="chip">ETL Pipelines</span><span class="chip">Statistical Analysis</span><span class="chip">Data Visualization</span>
-                            </div>
-                        </div>
-                        <div class="skillgroup">
-                            <span class="skillgroup__label">AI &amp; Developer Tools</span>
-                            <div class="chips">
-                                <span class="chip">Ollama</span><span class="chip">Continue.dev</span><span class="chip">Open WebUI</span><span class="chip">Tailscale</span><span class="chip">OpenAI API</span>
-                            </div>
-                        </div>
-                        <div class="skillgroup">
-                            <span class="skillgroup__label">Security Fundamentals</span>
-                            <div class="chips">
-                                <span class="chip">SSH</span><span class="chip">Wireshark</span><span class="chip">Nmap</span><span class="chip">Vulnerability Assessment</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================== PROJECTS ===================== -->
-        <section class="section section--tint" id="projects">
-            <div class="container">
-                <div class="section__head reveal">
-                    <p class="section__eyebrow">Portfolio</p>
-                    <h2 class="section__title">Projects</h2>
-                    <p class="section__lead">A few things I'm proud of.</p>
-                </div>
-
-                <!-- Interactive filter buttons -->
-<!--                <div class="filters reveal" id="filters">-->
-<!--                    <button class="filter is-active" data-filter="all">All</button>-->
-<!--                    <button class="filter" data-filter="work">Work</button>-->
-<!--                    <button class="filter" data-filter="personal">Personal</button>-->
-<!--                    <button class="filter" data-filter="volunteer">Volunteer</button>-->
-<!--                </div>-->
-
-                <!-- EDIT: Duplicate a .project card for each project. Set data-category to match a filter. -->
-                <div class="projects" id="projects-grid">
-                    <article class="project reveal" data-category="personal">
-                        <div class="project__hex">
-                        <div class="project__thumb" style="--c1:#a5b4fc;--c2:#67e8f9;">
-                            <span>CareerOS</span>
-                        </div>
-                        <div class="project__body">
-                            <h3 class="project__title">CareerOS — AI Job Application System</h3>
-                            <p class="project__desc">An AI-agent pipeline that searches real job boards, verifies each posting is live, tailors a resume and cover letter per posting from one master resume, and organizes everything into a review dashboard. Explore the interactive demo with sample data.</p>
-                            <div class="project__tags"><span>AI Agents</span><span>Automation</span><span>HTML/CSS/JS</span></div>
-                            <a class="project__link" href="careeros-demo.html" target="_blank" rel="noopener">Live demo →</a>
-                        </div>
-                        </div>
-                    </article>
-
-                    <article class="project reveal" data-category="personal">
-                        <div class="project__hex">
-                        <div class="project__thumb" style="--c1:#ddd6fe;--c2:#c4b5fd;">
-                            <span>Private AI</span>
-                        </div>
-                        <div class="project__body">
-                            <h3 class="project__title">Private AI Software Engineering Platform</h3>
-                            <p class="project__desc">A self-hosted AI development environment: local language models served by Ollama in Docker, wired directly into VS Code through Continue.dev, with Open WebUI for chat and Tailscale for secure remote access — a private AI coding assistant with zero cloud inference.</p>
-                            <div class="project__tags"><span>Ollama</span><span>Docker</span><span>Tailscale</span></div>
-                        </div>
-                        </div>
-                    </article>
-
-                    <article class="project reveal" data-category="work">
-                        <div class="project__hex">
-                        <div class="project__thumb" style="--c1:#c7d2fe;--c2:#a5b4fc;">
-                            <!-- EDIT: Replace src with your image file (drop it in the portfolio folder). -->
-                            <!-- Values are "horizontal vertical". This box crops top/bottom, so change the SECOND number: 0% = show top, 100% = show bottom. -->
-                            <img src="mainPagePhotos/project-01.png" alt="Scientific Visualization Graphics Application" style="object-position: 30%;">
-                        </div>
-                        <div class="project__body">
-                            <h3 class="project__title">Scientific Visualization Graphics Application</h3>
-                            <p class="project__desc">An interactive 3D classroom environment built from scratch in C with OpenGL/GLUT — custom lighting, multiple camera modes, and texture mapping to explore real-time rendering and scientific visualization.</p>
-                            <div class="project__tags"><span>C</span><span>OpenGL</span></div>
-                            <a class="project__link" href="https://github.com/NathanielR87/A-graphics-application-intended-to-support-scientific-visualization-and-deepen-understanding-of-real" target="_blank" rel="noopener">View details →</a>
-                        </div>
-                        </div>
-                    </article>
-
-                    <article class="project reveal" data-category="personal">
-                        <div class="project__hex">
-                        <div class="project__thumb" style="--c1:#bbf7d0;--c2:#86efac;">
-                            <img src="mainPagePhotos/project-02.png" alt="VR Carnival — virtual reality carnival game" style="object-position: 30%;">
-                        </div>
-                        <div class="project__body">
-                            <h3 class="project__title">VR Carnival</h3>
-                            <p class="project__desc">An immersive virtual reality carnival built in Unity and C# for Google Cardboard, featuring physics-based ball throwing, bottle-knockdown gameplay, and real-time score tracking.</p>
-                            <div class="project__tags"><span>Unity</span><span>C#</span><span>VR</span></div>
-                            <a class="project__link" href="https://github.com/NathanielR87/VR-Carnival-An-Immersive-Virtual-Reality-Carnival-Experience" target="_blank" rel="noopener">View details →</a>
-                        </div>
-                        </div>
-                    </article>
-
-                    <article class="project reveal" data-category="work">
-                        <div class="project__hex">
-                        <div class="project__thumb" style="--c1:#fde68a;--c2:#fcd34d;"><img src="mainPagePhotos/project-03.png" alt="Procedural laser-cut puzzle generator output" style="object-position: 30%;">
-                        </div>
-                        <div class="project__body">
-                            <h3 class="project__title">Procedural Laser-Cut Puzzle Generator</h3>
-                            <p class="project__desc">A generator that procedurally creates unique, laser-cuttable jigsaw puzzles with cat-shaped pieces. Built in Processing/Java, it bridges computational geometry with digital fabrication.</p>
-                            <div class="project__tags"><span>Processing</span><span>Java</span></div>
-                            <a class="project__link" href="https://github.com/NathanielR87/Procedural-Laser-Cut-Puzzle-Generator" target="_blank" rel="noopener">View details →</a>
-                        </div>
-                        </div>
-                    </article>
-
-                    <article class="project reveal" data-category="personal">
-                        <div class="project__hex">
-                        <div class="project__thumb" style="--c1:#bbf7d0;--c2:#5eead4;">
-                            <img src="mainPagePhotos/lifelight-poster.jpg" alt="LifeLight project poster — autonomous plant care robot by Team PALS" style="object-position: 50% 42%;">
-                        </div>
-                        <div class="project__body">
-                            <h3 class="project__title">LifeLight — Autonomous Plant Care Robot</h3>
-                            <p class="project__desc">Built with Team PALS (five engineers) at CU Boulder: a robot that keeps a plant alive on its own. A photoresistor scans all directions and drives the chassis toward the brightest light, an IR sensor detects ledges to prevent falls, and a moisture sensor triggers an onboard pump that waters the soil until it reaches a healthy threshold. Compact (8×8×8 in), under 8 lbs, autonomous for an hour at a time, built on Arduino for a $75 total budget — including a friction analysis (μ ≈ 0.65) to verify the drivetrain could carry the full water load.</p>
-                            <div class="project__tags"><span>Arduino</span><span>Embedded Systems</span><span>CAD</span></div>
-                            <a class="project__link" href="mainPagePhotos/lifelight-poster.jpg" target="_blank" rel="noopener">View poster →</a>
-                        </div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================== VIBE CHECK (Spotify) ===================== -->
-        <section class="section" id="vibe">
-            <div class="container">
-                <div class="section__head reveal">
-                    <p class="section__eyebrow">Just for fun</p>
-                    <h2 class="section__title">Song of the Day 🎧</h2>
-                    <p class="section__lead">Here's a pick from my personal playlist. It's refreshed daily, so come back often to discover new favorites..</p>
-                </div>
-
-                <div class="vibe reveal">
-                    <div class="vibe__result" id="vibeResult" aria-live="polite">
-                        <p class="vibe__hint">Tap below to reveal your song of the day ↓</p>
-                    </div>
-
-                    <button class="vibe__again" id="vibeReveal">🎧 Reveal today's song</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================== EXPERIENCE ===================== -->
-        <section class="section" id="experience">
-            <div class="container">
-                <div class="section__head reveal">
-                    <p class="section__eyebrow">Career</p>
-                    <h2 class="section__title">Experience</h2>
-                </div>
-
-                <ol class="timeline">
-                    <li class="timeline__item reveal">
-                        <div class="timeline__dot"></div>
-                        <div class="timeline__content">
-                            <span class="timeline__date">Mar 2025 — Present</span>
-                            <h3 class="timeline__role">Air Quality Manager — Environmental Monitoring &amp; Data Analytics</h3>
-                            <p class="timeline__org">Adams County School District 14 · Commerce City, CO</p>
-                            <p class="timeline__desc">Lead district-wide environmental monitoring operations supporting more than 5,000 students and 700+ staff. Manage over 150 monitoring systems and 350 portable HEPA filtration units while developing testing procedures, maintenance documentation, and data-driven recommendations that improve indoor environmental quality.</p>
-                        </div>
-                    </li>
-                    <li class="timeline__item reveal">
-                        <div class="timeline__dot"></div>
-                        <div class="timeline__content">
-                            <span class="timeline__date">May 2022 — Present</span>
-                            <h3 class="timeline__role">Research Analyst / Undergraduate Researcher</h3>
-                            <p class="timeline__org">Hernandez Aerobiology Laboratory, CU Boulder · Boulder, CO</p>
-                            <p class="timeline__desc">Progressed from Field Researcher to Research Analyst while developing reusable Python and R ETL pipelines processing millions of environmental observations. Co-authored a research publication currently under peer review, validated distributed sensor networks, and transformed complex environmental datasets into visualizations supporting engineering and public health research.</p>
-                        </div>
-                    </li>
-                    <li class="timeline__item reveal">
-                        <div class="timeline__dot"></div>
-                        <div class="timeline__content">
-                            <span class="timeline__date">Jun 2023 — Jun 2024</span>
-                            <h3 class="timeline__role">Software Engineer</h3>
-                            <p class="timeline__org">DIGICLIPS Inc. · Lafayette, CO</p>
-                            <p class="timeline__desc">Developed production backend software using Node.js, Angular, Python, Docker, MySQL, Git, and AWS within a five-person startup engineering team. Contributed AI-powered features, optimized backend data processing, improved Docker-based development workflows, and created technical documentation that established long-term engineering practices..</p>
-                        </div>
-                    </li>
-                    <li class="timeline__item reveal">
-                        <div class="timeline__dot"></div>
-                        <div class="timeline__content">
-                            <span class="timeline__date">Aug 2022 — May 2024</span>
-                            <h3 class="timeline__role">Teaching Assistant — GEEN 1400</h3>
-                            <p class="timeline__org">University of Colorado Boulder · Boulder, CO</p>
-                            <p class="timeline__desc">Mentored more than 30 engineering students through software development, debugging, embedded systems, and engineering design projects, with weekly office hours for technical troubleshooting and problem solving.</p>
-                        </div>
-                    </li>
-                    <li class="timeline__item reveal">
-                        <div class="timeline__dot"></div>
-                        <div class="timeline__content">
-                            <span class="timeline__date">2020 — 2022</span>
-                            <h3 class="timeline__role">Nike Athlete (Retail Associate)</h3>
-                            <p class="timeline__org">Nike</p>
-                            <p class="timeline__desc">Retail operations, customer service, merchandising, and teamwork in a high-volume store — where communication and working as a unit under pressure became second nature.</p>
-                        </div>
-                    </li>
-<!--                    <li class="timeline__item reveal">-->
-<!--                        <div class="timeline__dot"></div>-->
-<!--                        <div class="timeline__content">-->
-<!--                            <span class="timeline__date">2019 — 2024</span>-->
-<!--                            <h3 class="timeline__role">B.S. in Computer Science</h3>-->
-<!--                            <p class="timeline__org">University of Colorado Boulder</p>-->
-<!--                            <p class="timeline__desc">Relevant coursework: Software Engineering, Computer Systems, Algorithms, Data Structures, Computer Graphics, Embedded Systems, and Introduction to Cybersecurity — with hands-on projects in VR, OpenGL rendering, and autonomous embedded systems.</p>-->
-<!--                        </div>-->
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-        <!-- ===================== RESEARCH & PUBLICATIONS ===================== -->
-        <section class="section section--tint" id="research">
-            <div class="container">
-                <div class="section__head reveal">
-                    <p class="section__eyebrow">Scholarship</p>
-                    <h2 class="section__title">Research &amp; Publications</h2>
-                </div>
-
-                <div class="cardgrid">
-                    <div class="infocard reveal">
-                        <h3 class="infocard__title">Characterization and Control of Room Air Mixing Regimes in Public Elementary School Classrooms</h3>
-                        <p class="infocard__meta">K. Petrov, I. Chavarria Esquivel, N. Ramirez, A. Segur, M. Hernandez · Under peer review</p>
-                        <p class="infocard__desc">Environmental health research on classroom air mixing and portable HEPA filtration. Developed reusable Python and R ETL workflows for environmental monitoring data, processed millions of observations, validated distributed sensor networks, and presented research findings at Indoor Air 2024 in Honolulu, Hawaii. Contributed to hypothesis development, experimental design, testing procedures, statistical analysis, technical writing, and data analysis as an undergraduate researcher. Currently under peer review..</p>
-                    </div>
-                    <div class="infocard reveal">
-                        <h3 class="infocard__title">Coronal Heating as Determined by the Solar Flare Frequency Distribution Obtained by Aggregating Case Studies</h3>
-                        <p class="infocard__meta">The Astrophysical Journal · 2023</p>
-                        <p class="infocard__desc">Peer-reviewed publication aggregating solar flare case studies to characterize coronal heating.</p>
-                        <a class="project__link" href="https://doi.org/10.3847/1538-4357/accc89" target="_blank" rel="noopener">DOI: 10.3847/1538-4357/accc89 →</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================== LEADERSHIP & TEACHING ===================== -->
-        <section class="section" id="leadership">
-            <div class="container">
-                <div class="section__head reveal">
-                    <p class="section__eyebrow">Beyond the code</p>
-                    <h2 class="section__title">Leadership &amp; Teaching</h2>
-                </div>
-
-                <div class="cardgrid">
-                    <div class="infocard reveal">
-                        <h3 class="infocard__title">Student Mentorship</h3>
-                        <p class="infocard__meta">CU Boulder · Teaching Assistant, GEEN 1400</p>
-                        <p class="infocard__desc">Mentored 30+ engineering students through software development, debugging, embedded systems, and design projects — office hours, troubleshooting sessions, and guiding students from stuck to shipped.</p>
-                    </div>
-
-                    <!-- EDIT: Three open slots below — fill in as you gather your leadership info.
-                         The first one is pre-filled from your resume (Lead Engineering Mentor);
-                         just uncomment it if it looks right.
-                    -->
-                    <div class="infocard reveal">
-                        <h3 class="infocard__title">Lead Engineering Mentor</h3>
-                        <p class="infocard__meta">University of Colorado Boulder</p>
-                        <p class="infocard__desc">Mentored first-generation and underrepresented engineering students while supporting academic success, collaboration, and professional development.</p>
-                    </div>
-                    <!--
-                    <div class="infocard reveal">
-                        <h3 class="infocard__title">Leadership Role Title</h3>
-                        <p class="infocard__meta">Organization · Years</p>
-                        <p class="infocard__desc">One or two sentences about what you led and the impact.</p>
-                    </div>
-
-                    <div class="infocard reveal">
-                        <h3 class="infocard__title">Leadership Role Title</h3>
-                        <p class="infocard__meta">Organization · Years</p>
-                        <p class="infocard__desc">One or two sentences about what you led and the impact.</p>
-                    </div>
-                    -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================== CONTACT ===================== -->
-        <section class="section section--tint" id="contact">
-            <div class="container contact">
-                <div class="reveal">
-                    <p class="section__eyebrow">Contact</p>
-                    <h2 class="section__title">Let's connect</h2>
-                    <p class="section__lead">The fastest way to reach me is by email. I'd love to hear from you.</p>
-                </div>
-                <!-- EDIT: Replace all links/addresses below -->
-                <div class="contact__links reveal">
-                    <a class="contact__card" href="mailto:nathaniel.i.r@icloud.com">
-                        <span class="contact__icon">✉</span>
-                        <span class="contact__label">Email</span>
-                        <span class="contact__value">Nathaniel.i.r@icloud.com</span>
-                    </a>
-                    <a class="contact__card" href="https://www.linkedin.com/in/nathaniel-ramirez-/" target="_blank" rel="noopener">
-                        <span class="contact__icon">in</span>
-                        <span class="contact__label">LinkedIn</span>
-                        <span class="contact__value">https://www.linkedin.com/in/nathaniel-ramirez-/</span>
-                    </a>
-                    <a class="contact__card" href="https://github.com/NathanielR87" target="_blank" rel="noopener">
-                        <span class="contact__icon">⌥</span>
-                        <span class="contact__label">GitHub</span>
-                        <span class="contact__value">@NathanielR87</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-        <!-- Project modal: expanded project view, same page -->
-        <div class="lightbox" id="projModal" hidden role="dialog" aria-modal="true" aria-label="Project details">
-            <button class="lightbox__close" id="projModalClose" aria-label="Close project details">✕</button>
-            <div class="lightbox__panel">
-                <div class="lightbox__panel-thumb" id="pmThumb"></div>
-                <h3 id="pmTitle"></h3>
-                <p id="pmDesc"></p>
-                <div class="project__tags" id="pmTags"></div>
-                <a class="project__link" id="pmLink" href="#" target="_blank" rel="noopener"></a>
-            </div>
+  <!-- PHOTOS -->
+  <section class="band band--tint" id="photos">
+    <div class="wrap">
+      <div class="sec-head sec-head--split">
+        <div>
+          <h2>Field notes</h2>
+          <p>Hikes, builds, and film — life outside the repo.</p>
         </div>
+        <a class="morelink" href="snapshots.html">All snapshots <span aria-hidden="true">›</span></a>
+      </div>
+      <div class="strip">
+        <figure><img src="snapshots/IMG_2577.jpeg" alt="Top of Angels Landing, Zion National Park" loading="lazy"><figcaption>Angels Landing, Zion</figcaption></figure>
+        <figure><img src="snapshots/IMG_2598.jpeg" alt="Sunrise near Hurricane, Utah" loading="lazy"><figcaption>Sunrise, Zion</figcaption></figure>
+        <figure><img src="snapshots/IMG_5419.jpeg" alt="Devil's Head, Pike National Forest" loading="lazy"><figcaption>Devil's Head, CO</figcaption></figure>
+        <figure><img src="snapshots/IMG_8392.jpeg" alt="Lily Mountain near Estes Park" loading="lazy"><figcaption>Lily Mountain, CO</figcaption></figure>
+        <figure><img src="snapshots/IMG_2722.jpeg" alt="San Francisco street" loading="lazy"><figcaption>San Francisco</figcaption></figure>
+        <figure><img src="snapshots/IMG_0237.jpeg" alt="1984 BMW 325e" loading="lazy"><figcaption>My 1984 BMW 325e</figcaption></figure>
+      </div>
+    </div>
+  </section>
 
-        <div class="lightbox" id="certModal" hidden role="dialog" aria-modal="true" aria-label="Certificate">
-            <button class="lightbox__close" id="certModalClose" aria-label="Close certificate">✕</button>
-            <iframe class="lightbox__pdf" id="certFrame" title="Certificate" src=""></iframe>
+  <!-- ABOUT -->
+  <section class="band" id="about">
+    <div class="wrap about">
+      <div class="about__photo">
+        <img src="mainPagePhotos/profile.png" alt="Portrait of Nathaniel Ramirez" loading="lazy"
+             onerror="this.style.display='none'">
+      </div>
+      <div>
+        <div class="sec-head sec-head--left">
+          <h2>About</h2>
+          <p>B.S. in Computer Science, CU Boulder 2024 · GoldShirt Engineering Scholar · Dean's List, 4 semesters · Best Newcomer, CU Boulder Hackathon.</p>
         </div>
-    </main>
-
-    <footer class="footer">
-        <div class="container footer__inner">
-            <span>© <span id="year"></span> Nathaniel Ramirez</span>
-            <a href="#hero" class="footer__top">Back to top ↑</a>
+        <p>Outside the lab I explore XR, AI, and computer graphics — VR, OpenGL rendering, iOS/AR, autonomous embedded systems — and mentor first-gen engineers as a GoldShirt peer mentor. I also ran social media and outreach for the Society of Hispanic Professional Engineers chapter (2022–24).</p>
+        <ul class="skill-list">
+          <li><strong>Data &amp; research.</strong> Python, R, Pandas, ETL pipelines, statistical analysis, data cleaning &amp; visualization, Git/GitHub</li>
+          <li><strong>Environment.</strong> Indoor air quality, CO₂ monitoring, HEPA filtration, ventilation assessment, sensor deployment, QA / verification, technical reporting</li>
+          <li><strong>Project-applied.</strong> Swift, SwiftUI, RealityKit, ARKit, C, OpenGL, Unity, C#, Streamlit, JavaScript</li>
+        </ul>
+        <p class="certs">Certifications: AI on AMD (2026) · Meta iOS Development (2026) · <a href="Certificate/Coursera%20VO7MRTK90UOZ.pdf" target="_blank" rel="noopener">Google AI Essentials</a> · <a href="Certificate/Coursera%206YZHS5ZHMXKJ.pdf" target="_blank" rel="noopener">Google UX Foundations</a> · Google Data Analytics series (2025–26)</p>
+        <div class="song" id="song">
+          <p class="song__label">Song of the day — from my playlist</p>
+          <p class="song__title" id="songTitle">Loading…</p>
+          <div class="song__player" id="songPlayer"></div>
         </div>
-    </footer>
+      </div>
+    </div>
+  </section>
 
-    <script src="songs.js"></script>
-    <script src="bees.js"></script>
-    <script src="script.js"></script>
+  <!-- CONTACT -->
+  <section class="band band--dark band--center" id="contact">
+    <div class="wrap">
+      <h2>Get in touch.</h2>
+      <p>The fastest way to reach me is email. I'd love to hear from you.</p>
+      <p class="contact__row">
+        <a class="btn btn--light" href="mailto:nathaniel.i.r@icloud.com">nathaniel.i.r@icloud.com</a>
+      </p>
+      <p class="contact__links">
+        <a href="https://www.linkedin.com/in/nathaniel-ramirez-/" target="_blank" rel="noopener">LinkedIn ›</a>
+        <a href="https://github.com/NathanielR87" target="_blank" rel="noopener">GitHub ›</a>
+        <span>(720) 335-0452</span>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <span>© <span id="year"></span> Nathaniel Ramirez</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- Demo / poster viewer -->
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+  <div class="viewer__bar">
+    <p id="viewerTitle"></p>
+    <p class="viewer__btns"><a id="viewerOpen" href="careeros-demo.html" target="_blank" rel="noopener">Open full page ›</a>
+    <button id="viewerClose">Close ✕</button></p>
+  </div>
+  <div class="viewer__stage">
+    <iframe id="viewerFrame" title="Live demo" hidden></iframe>
+    <img id="viewerImg" alt="" hidden>
+  </div>
+</div>
+
+<script src="songs.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
