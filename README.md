@@ -13,6 +13,9 @@ A field-archive style personal site. Pure HTML/CSS/JS — no build tools, no dep
 | `script.js` | Homepage interactions: scroll-spy nav, demo viewer, Song of the Day. |
 | `songs.js` | Playlist data for Song of the Day. |
 | `careeros-demo.html` | CareerOS interactive demo (opens inside the homepage and standalone). |
+| `vr-classroom.html` | Classroom ML's VR classroom, copied from that repo (opens inside the homepage). |
+| `mainPagePhotos/airroom-*.jpg` | AirRoomAR screenshots, copied from that repo. |
+| `mainPagePhotos/classroom-*.png` | ML visuals: `dashboard` + `grid` are frames from your demo video; `boxplot` is pipeline output. |
 | `snapshots.html` + `snapshots.css` | Snapshots page: satellite map + photo library. |
 | `snapshots-data.js` | All photo/film entries (newest first). |
 | `snapshots/` | Every photo and film scan on the page. |
