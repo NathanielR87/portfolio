@@ -1,13 +1,15 @@
 # My Portfolio
 
-An Apple-style single-page portfolio. Pure HTML/CSS/JS — no build tools, no dependencies.
+Live: **https://nathanielr87.github.io/portfolio/**
+
+A field-archive style single-page portfolio. Pure HTML/CSS/JS — no build tools, no dependencies.
 
 ## Files
 
 | File | What it's for |
 |------|---------------|
 | `index.html` | All page content. Edit text directly. |
-| `styles.css` | System-type Apple styling, frosted nav, dark hero, demo viewer. |
+| `styles.css` | Shared styling: frosted nav, dark hero bands, demo viewer, serif/mono type. |
 | `script.js` | Scroll-spy nav, demo/poster viewer, Song of the Day. |
 | `songs.js` | Playlist data for Song of the Day (shared with the old Vibe Check). |
 | `careeros-demo.html` | CareerOS interactive demo — opens inside the portfolio's viewer and standalone. |
